@@ -115,6 +115,7 @@ html:not(.nav-js) body:has(#stencils:target) .rack a[href="#stencils"],
 html:not(.nav-js) body:has(#lettering:target) .rack a[href="#lettering"],
 html:not(.nav-js) body:has(#iphone:target) .rack a[href="#iphone"],
 html:not(.nav-js) body:has(#get:target) .rack a[href="#get"],
+html:not(.nav-js) body:has(#codes:target) .rack a[href="#codes"],
 html:not(.nav-js) body:has(#support:target) .rack a[href="#support"]{color:var(--accent-text);box-shadow:inset 0 3px 0 var(--signal)}
 
 /* Hero */
@@ -172,6 +173,14 @@ main section{margin:0}
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 25'%3E%3Crect width='100' height='3.5'/%3E%3Cpath d='M0 3h1.5v22H0zM10 3h1.5v8H10zM20 3h1.5v8H20zM30 3h1.5v8H30zM40 3h1.5v8H40zM50 3h1.5v15H50zM60 3h1.5v8H60zM70 3h1.5v8H70zM80 3h1.5v8H80zM90 3h1.5v8H90z'/%3E%3C/svg%3E") repeat-x 0 0/100px 25px;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 25'%3E%3Crect width='100' height='3.5'/%3E%3Cpath d='M0 3h1.5v22H0zM10 3h1.5v8H10zM20 3h1.5v8H20zM30 3h1.5v8H30zM40 3h1.5v8H40zM50 3h1.5v15H50zM60 3h1.5v8H60zM70 3h1.5v8H70zM80 3h1.5v8H80zM90 3h1.5v8H90z'/%3E%3C/svg%3E") repeat-x 0 0/100px 25px}
 @media (max-width:30rem){.drip{height:20px;-webkit-mask-size:80px 20px;mask-size:80px 20px}}
+
+/* Holiday codes */
+#codes{margin-top:var(--s5)}
+.codes{list-style:none;padding:0;margin:var(--s3) 0 0;display:grid;gap:var(--s2)}
+.codes li{display:grid;grid-template-columns:minmax(10rem,max-content) 1fr;gap:var(--s3);align-items:baseline;background:var(--steel);border-left:3px solid var(--signal);padding:var(--s2) var(--s3)}
+.codes code{font:800 1.25rem/1.2 var(--font-label);letter-spacing:.12em;color:var(--accent-text)}
+.codes .ends{display:block;color:var(--ash);font-size:var(--t-sm)}
+@media (max-width:40rem){.codes li{grid-template-columns:1fr;gap:.15rem}}
 
 /* Support: the App Store Support URL lives here (#support) */
 #support{margin-top:var(--s5);padding:var(--s5) var(--s4);background:var(--deck);border:1px solid var(--line);border-top:3px solid var(--signal)}
