@@ -1,20 +1,24 @@
 <!doctype html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Manga-Verse: Ink · Licenses</title>
-<style>
-  :root { color-scheme: light dark; }
-  body { margin:0 auto; padding:2.5rem 1.25rem; max-width:38rem;
-         font:16px/1.65 system-ui,-apple-system,sans-serif; }
-  h1 { font-size:1.6rem; margin:0 0 .25rem; }
-  .sub { color:#666; margin:0 0 2rem; }
-  h2 { font-size:1.05rem; margin:2rem 0 .5rem; }
-  a { color:#b07a00; }
-  li { margin:.35rem 0; }
-  footer { margin-top:3rem; padding-top:1rem; border-top:1px solid #8884; color:#666; font-size:.9rem; }
-</style>
-
-<h1>Licenses</h1>
+<link rel="preload" href="fonts/PermanentMarker-title.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="ink.css">
+</head>
+<body class="plain">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="./"><picture>
+      <source srcset="img/logo-light.svg" media="(prefers-color-scheme: light)">
+      <img src="img/logo-dark.svg" alt="Manga-Verse: Ink home" width="172" height="37">
+    </picture></a>
+  </div>
+</header>
+<main id="main" class="doc">
+<h1 class="brush">Licenses</h1>
 <p class="sub">Manga-Verse: Ink · open-source fonts and software</p>
 
 <p>Manga-Verse: Ink bundles the fonts below, each file unchanged. The license text of every font is
@@ -77,10 +81,16 @@ included in the app, under About, Licenses.</p>
   <li><strong>Edo SZ</strong>: Copyright 2008 Vic Fieger. Freeware from its designer.</li>
 </ul>
 
+<h2>This website</h2>
+<p>These pages use subsets of three of the fonts above, served from this site: Barlow and Barlow Condensed (<a href="fonts/OFL-Barlow.txt">license text</a>, <a href="fonts/OFL-BarlowCondensed.txt">license text</a>) and Permanent Marker (<a href="fonts/Apache-PermanentMarker.txt">license text</a>). The page title in Permanent Marker is a subset of its letters. The two woodblock prints on the Ink page are old public-domain artwork.</p>
+
 <h2>Software</h2>
 <p>For purchases the app includes <strong>RevenueCat</strong>'s library, Copyright (c) 2024 RevenueCat, Inc., under the
 MIT License (the license text is included in the app, under About, Licenses).</p>
 <p>SonarPen SDK by GREENBULB.</p>
+</main>
 
-<footer>© 2026 A.M. Overtone · <a href="index.html">Ink</a> ·
-<a href="privacy.html">Privacy</a></footer>
+<footer class="site-foot"><div class="wrap">© 2026 A.M. Overtone · <a href="index.html">Ink</a> ·
+<a href="privacy.html">Privacy</a></div></footer>
+</body>
+</html>

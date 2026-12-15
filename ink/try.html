@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Try a pen · Manga-Verse: Ink</title>
+<meta name="description" content="Try two of the Manga-Verse: Ink pens in your browser. A demo that feels close to the app, not the same as the app. A picture you choose stays in your browser.">
+<link rel="canonical" href="https://amovertone.github.io/mangaverse-site/ink/try.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Manga-Verse: Ink">
+<meta property="og:title" content="Try a pen · Manga-Verse: Ink">
+<meta property="og:description" content="Scrub over a picture and watch the Outline and Trace pens ink along its edges.">
+<meta property="og:url" content="https://amovertone.github.io/mangaverse-site/ink/try.html">
+<meta property="og:image" content="https://amovertone.github.io/mangaverse-site/ink/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="ink.css">
+<link rel="stylesheet" href="try.css">
+</head>
+<body class="try-page">
+<a class="skip" href="#main">Skip to the demo</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="./"><picture>
+      <source srcset="img/logo-light.svg" media="(prefers-color-scheme: light)">
+      <img src="img/logo-dark.svg" alt="Manga-Verse: Ink, home" width="172" height="37">
+    </picture></a>
+  </div>
+</header>
+<div class="shell">
+<nav class="rack" aria-label="Pages">
+  <a href="./">Home</a>
+  <a href="#demo" aria-current="page">Try a pen</a>
+  <a href="privacy.html">Privacy</a>
+  <a href="licenses.html">Licenses</a>
+</nav>
+<main id="main" class="content">
+<header class="hero" id="demo">
+  <h1>Try a <span class="ink">pen</span></h1>
+  <p class="lead">Scrub over a picture and watch the Outline and Trace pens ink along its edges.</p>
+  <p class="demo-note"><strong>This is a demo.</strong> It looks and feels close to the app, not the same as the app.</p>
+</header>
+
+<noscript>
+  <section class="tile">
+    <h2>This demo needs JavaScript</h2>
+    <p>With JavaScript on, you can scrub a pen over a picture and watch it ink. Everything stays in your browser. Without it, here is the sample picture the demo starts with.</p>
+    <img class="still" src="img/try-sample.webp" width="700" height="945" alt="A pen drawing of a man running, with a crowd behind him, in bold black line.">
+    <p class="small">Sample: A Day in the Life, Okamoto Ippei, 1924. Public domain.</p>
+  </section>
+</noscript>
+
+<div id="app" data-try>
+  <p class="small">The demo loads here. It needs JavaScript.</p>
+</div>
+
+<section class="tiles">
+  <article class="tile">
+    <h2>What the pens do</h2>
+    <p><strong>Outline</strong> inks only the picture's edges where you scrub. The pen's own path leaves no line. A light press takes the strong edges, a firm press brings in the faint ones. Fine reaches a little way, Wide reaches farther and draws heavier lines.</p>
+    <p><strong>Trace</strong> fills the area around your pen with hatch lines that follow the picture: more where it is dark, none on white. Single lays one set of lines. Cross adds a second set across the first in the darker parts.</p>
+    <p><strong>Plain pen</strong> draws where you draw, for comparison.</p>
+  </article>
+  <article class="tile">
+    <h2>Not the same as the app</h2>
+    <p>The app draws with its own pen engine on the iPad's graphics chip, on real paper, with undo and much more. This page redraws the idea with the browser's canvas.</p>
+    <ul>
+      <li>Lines are drawn a simpler way, so they look similar, not identical.</li>
+      <li>No wet ink, no paper texture, no undo. Clear starts over.</li>
+      <li>Edges are found with a simple filter, so clean line art works best.</li>
+      <li>Pressure works with a pen that reports it. With a mouse or finger, choose Light or Firm.</li>
+    </ul>
+    <p>In the app you can import a picture the same way.</p>
+    <p><a class="badge" href="https://apps.apple.com/us/app/manga-verse-ink/id6834914060"><img src="img/app-store-badge-white.svg" alt="Download on the App Store" width="120" height="40"></a></p>
+  </article>
+</section>
+
+<footer class="site-foot">
+  <p>&copy; 2026 A.M. Overtone &middot; <a href="privacy.html">Privacy</a> &middot; <a href="licenses.html">Licenses</a> &middot; <a href="./">Manga-Verse: Ink</a></p>
+</footer>
+</main>
+</div>
+<script src="try.js" defer></script>
+</body>
+</html>

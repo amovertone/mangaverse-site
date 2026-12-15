@@ -1,0 +1,187 @@
+/* Manga-Verse: Ink site, shared design tokens and components (direction C, "Dark studio").
+   Used by index.html, privacy.html, licenses.html and try.html. No script, no third-party request.
+   Fonts are self-hosted subsets in ./fonts (Barlow and Barlow Condensed: SIL OFL 1.1; Permanent Marker: Apache 2.0).
+
+   TOKENS    --void --deck --steel --bone --ash --signal --on-signal --accent-text --line --glow
+             --font-display --font-label --font-body --font-brush
+             --s1..--s6 (space)  --t-sm --t-body --t-lead --t-h3 --t-h2 --t-h1 (type)  --cut (corner size)
+   BASE      body, a, :focus-visible, .skip, .wrap, .shell
+   PARTS     .site-head  .rack (tool rack nav)  .hero  .brush  .btn / .btn.ghost  .badge
+             .split (+ .flip) with .copy and figure.frame  .tiles > .tile (pen cards)
+             .band  .drip  .doc (long text pages)  .site-foot
+   Dark is the default. Light follows prefers-color-scheme. Reduced motion is respected. */
+
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-style:italic;font-display:swap;src:url(fonts/BarlowCondensed-ExtraBoldItalic.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/BarlowCondensed-Bold.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/Barlow-Regular.woff2) format("woff2")}
+@font-face{font-family:"Permanent Marker";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/PermanentMarker-title.woff2) format("woff2")}
+
+:root{
+  color-scheme:dark light;
+  --void:#0B0D12; --deck:#141821; --steel:#232A38; --bone:#ECE8DC; --ash:#B8BDC8;
+  --signal:#FFB800; --on-signal:#0B0D12; --accent-text:#FFB800;
+  --line:rgba(236,232,220,.18); --glow:rgba(255,184,0,.3); --dot:rgba(236,232,220,.07);
+  --frame:#05060A; --frame-edge:#3A4152;
+  --font-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --font-label:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --font-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-brush:"Permanent Marker","Marker Felt","Segoe Print",cursive;
+  --s1:.25rem; --s2:.5rem; --s3:1rem; --s4:1.5rem; --s5:2.5rem; --s6:4rem;
+  --t-sm:.95rem; --t-body:1.0625rem; --t-lead:1.25rem; --t-h3:1.4rem;
+  --t-h2:clamp(1.9rem,5vw,2.7rem); --t-h1:clamp(2.7rem,11vw,5.6rem);
+  --cut:14px; --rack-w:5.75rem;
+}
+@media (prefers-color-scheme:light){
+  :root{
+    --void:#CFCAC0; --deck:#F1EFE9; --steel:#E2DFD7; --bone:#141821; --ash:#3F4654;
+    --signal:#FFB800; --on-signal:#141821; --accent-text:#5E3C00;
+    --line:rgba(20,24,33,.22); --glow:rgba(20,24,33,.18); --dot:rgba(20,24,33,.08);
+    --frame:#CFCAC0; --frame-edge:rgba(20,24,33,.3);
+  }
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--deck);color:var(--bone);font:var(--t-body)/1.6 var(--font-body);
+  padding-bottom:calc(4.5rem + env(safe-area-inset-bottom))}
+body.plain{padding-bottom:0}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--accent-text);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--bone);outline-offset:3px;box-shadow:0 0 0 6px var(--glow)}
+p,ul{max-width:40rem;margin:0 0 var(--s3)}
+ul{padding-left:1.2rem}
+strong{font-family:var(--font-label);font-weight:700;font-size:1.06em;letter-spacing:.04em}
+h1,h2,h3{font-family:var(--font-display);font-weight:800;font-style:italic;text-transform:uppercase;line-height:1;margin:0 0 var(--s2);overflow-wrap:anywhere}
+h2{font-size:var(--t-h2)}
+h3{font-size:var(--t-h3);color:var(--accent-text)}
+.brush{font-family:var(--font-brush);font-weight:400;font-style:normal;text-transform:none;letter-spacing:0;line-height:1.05}
+.skip{position:absolute;left:var(--s3);top:-4rem;background:var(--signal);color:var(--on-signal);padding:.7rem 1rem;min-height:44px;z-index:30;font:700 1rem var(--font-label);text-transform:uppercase;letter-spacing:.08em}
+.skip:focus{top:var(--s3)}
+.wrap{max-width:76rem;margin:0 auto;padding:0 1.25rem}
+.small{font-size:var(--t-sm)}
+.sub{color:var(--ash);margin:0 0 var(--s5)}
+
+/* Header with the app's logo */
+.site-head{padding:var(--s3) 0;border-bottom:1px solid var(--line)}
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s3)}
+.site-head a.logo{display:inline-flex;min-height:44px;align-items:center}
+.site-head img{height:2.1rem;width:auto}
+
+/* Layout shell: tool rack on the left (desktop), a bar at the foot (phones) */
+.shell{max-width:76rem;margin:0 auto;padding:0 1.25rem}
+@media (min-width:64rem){
+  body{padding-bottom:0}
+  .shell{display:grid;grid-template-columns:var(--rack-w) minmax(0,1fr);gap:var(--s5)}
+}
+
+/* The tool rack: same idea as the app's dock */
+.rack{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;overflow-x:auto;scrollbar-width:none;
+  background:var(--steel);border-top:2px solid var(--signal);padding:0 0 env(safe-area-inset-bottom)}
+.rack::-webkit-scrollbar{display:none}
+.rack a{flex:1 0 4.4rem;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font:700 .8rem/1 var(--font-label);letter-spacing:.12em;text-transform:uppercase;color:var(--bone);text-decoration:none;padding:6px 4px}
+.rack a:focus-visible{outline-offset:-4px;box-shadow:none}
+.rack svg{width:22px;height:22px;flex:none}
+.rack a:hover{color:var(--accent-text)}
+@media (min-width:64rem){
+  .rack{position:sticky;top:var(--s4);left:auto;right:auto;bottom:auto;align-self:start;margin-top:var(--s5);flex-direction:column;overflow:visible;
+    border:1px solid var(--line);border-top:3px solid var(--signal);padding:var(--s2) 0;
+    clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)}
+  .rack a{flex:none;min-height:64px}
+  .rack a:hover{background:var(--deck)}
+}
+/* A section you jumped to lights its rack item (no script: :has and :target) */
+body:has(#pens:target) .rack a[href="#pens"],
+body:has(#panels:target) .rack a[href="#panels"],
+body:has(#layers:target) .rack a[href="#layers"],
+body:has(#pages:target) .rack a[href="#pages"],
+body:has(#stencils:target) .rack a[href="#stencils"],
+body:has(#lettering:target) .rack a[href="#lettering"],
+body:has(#support:target) .rack a[href="#support"]{background:var(--signal);color:var(--on-signal)}
+
+/* Hero */
+.hero{padding:var(--s5) 0 var(--s4);background:radial-gradient(circle at 1px 1px,var(--dot) 1px,transparent 1.6px) 0 0/10px 10px}
+.hero h1{font-size:var(--t-h1);margin:0 0 var(--s3)}
+.hero h1 .ink{color:var(--accent-text)}
+.lead{font-size:var(--t-lead);max-width:38rem;margin:0 0 var(--s4)}
+
+/* Buttons and the store badge */
+.badge{display:inline-block;line-height:0;min-height:48px}
+.badge img{height:48px;width:auto}
+.btn{display:inline-block;font:800 italic 1.15rem/1 var(--font-display);text-transform:uppercase;text-decoration:none;
+  background:var(--signal);color:var(--on-signal);padding:14px 26px;min-height:48px;
+  clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.btn.ghost{background:var(--steel);color:var(--bone)}
+.btn:focus-visible{outline:none;filter:drop-shadow(0 0 3px var(--bone)) drop-shadow(0 0 10px var(--signal));box-shadow:none}
+
+/* Screenshots in a device frame */
+figure{margin:0}
+.frame{background:var(--frame);border:1px solid var(--frame-edge);border-top:3px solid var(--signal);border-radius:10px;padding:6px;
+  box-shadow:0 14px 30px rgba(0,0,0,.28)}
+.frame img{border-radius:6px;width:100%}
+.frame.print{background:var(--steel);border-top-color:var(--signal)}
+.frame.phone-shot{max-width:15.5rem}
+@media (max-width:30rem){.frame{padding:4px;border-radius:8px}}
+
+/* Section rhythm */
+main section{margin:0}
+.split{display:grid;gap:var(--s4);padding:var(--s5) 0;align-items:center}
+.split .copy p:last-child{margin-bottom:0}
+@media (min-width:56rem){
+  .split{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s5)}
+  .split.flip .copy{order:2}
+  .split.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+  .split.narrow-fig{grid-template-columns:minmax(0,1fr) minmax(0,16rem)}
+}
+
+/* Pen-card tiles: cut corner, amber top rule, like the app's info card */
+.tiles{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));padding:var(--s4) 0}
+.tile{background:var(--steel);border-top:3px solid var(--signal);padding:var(--s4);
+  clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)))}
+.tile h2{font-size:1.6rem;margin-bottom:var(--s2)}
+.tile p:last-child{margin-bottom:0}
+.tiles.solo{grid-template-columns:minmax(0,1fr)}
+@media (min-width:56rem){.tiles.solo .tile{max-width:44rem}}
+
+/* Closing band */
+.band{background:var(--steel);border-top:3px solid var(--signal);padding:var(--s5) var(--s4);margin:var(--s5) 0;
+  clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
+.band p.small{margin:var(--s3) 0 0}
+
+/* Ink-drip divider: one 480 px tile, drawn as a mask in the accent color */
+.drip{height:34px;margin:0;background:var(--signal);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 34'%3E%3Crect width='480' height='7'/%3E%3Cpath d='M60 5h8v18a4 4 0 0 1-8 0zM170 5h6v10a3 3 0 0 1-6 0zM262 5h10v28a5 5 0 0 1-10 0zM380 5h7v14a3.5 3.5 0 0 1-7 0z'/%3E%3C/svg%3E") repeat-x 0 0/480px 34px;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 34'%3E%3Crect width='480' height='7'/%3E%3Cpath d='M60 5h8v18a4 4 0 0 1-8 0zM170 5h6v10a3 3 0 0 1-6 0zM262 5h10v28a5 5 0 0 1-10 0zM380 5h7v14a3.5 3.5 0 0 1-7 0z'/%3E%3C/svg%3E") repeat-x 0 0/480px 34px}
+@media (max-width:30rem){.drip{height:24px;-webkit-mask-size:340px 24px;mask-size:340px 24px}}
+
+/* Support: the App Store Support URL lives here (#support) */
+#support{margin-top:var(--s5);padding:var(--s5) var(--s4);background:var(--deck);border:1px solid var(--line);border-top:3px solid var(--signal)}
+#support h3{margin:var(--s4) 0 var(--s2)}
+#support h2{margin-bottom:var(--s3)}
+
+/* Long text pages (privacy, licenses) */
+.doc{max-width:42rem;margin:0 auto;padding:var(--s5) 1.25rem var(--s5)}
+.doc h1{font-size:clamp(2.4rem,9vw,3.8rem);margin-bottom:var(--s2)}
+.doc h2{font-size:1.55rem;margin:var(--s5) 0 var(--s2);color:var(--accent-text)}
+.doc li{margin:.35rem 0}
+
+/* Footer */
+.site-foot{margin-top:var(--s5);padding:var(--s4) 0 var(--s5);border-top:1px solid var(--line);font-size:var(--t-sm);color:var(--ash)}
+.site-foot .wrap{padding:0 1.25rem}
+.site-foot a{font-family:var(--font-label);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:1rem}
+.doc + .site-foot{max-width:42rem;margin:0 auto}
+
+/* Scroll reveals: pictures only, opacity and transform, no layout change; where unsupported the picture is just there */
+@keyframes ink-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .reveal{animation:ink-rise linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+  }
+}
+@media (forced-colors:active){
+  .drip,.hero{background:none}
+  .tile,.band,.frame{border:1px solid CanvasText}
+}
+@media print{.rack{display:none}body{padding-bottom:0}}

@@ -44,141 +44,197 @@
   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
 }
 </script>
-<style>
-  :root { color-scheme: light dark; }
-  body { background:#fff; color:#1a1a1a; margin:0 auto; padding:2.5rem 1.25rem; max-width:60rem;
-         font:16px/1.65 system-ui,-apple-system,sans-serif; }
-  h1 { font-size:2rem; line-height:1.2; margin:0 0 .5rem; }
-  .lead { font-size:1.15rem; max-width:38rem; margin:0 0 1.5rem; }
-  .sub { color:#666; margin:0 0 2rem; }
-  h2 { font-size:1.15rem; margin:0 0 .5rem; }
-  p, ul { max-width:38rem; margin:0 0 1rem; }
-  ul { padding-left:1.2rem; }
-  a { color:#6b4700; }
-  section { margin:0 0 3rem; }
-  figure { margin:1.25rem 0 0; }
-  img { display:block; max-width:100%; height:auto; border-radius:.6rem; border:1px solid #8884; }
-  .badge { display:inline-block; line-height:0; }
-  .badge img { border:0; border-radius:0; height:48px; width:auto; }
-  .phone img { max-width:22rem; margin:0 auto; }
-  .hero { margin:0 0 3rem; }
-  .companion { margin-top:1rem; }
-  .small { font-size:.95rem; color:#666; }
-  footer { margin-top:3rem; padding-top:1rem; border-top:1px solid #8884; color:#666; font-size:.9rem; }
-  #support { padding-top:1rem; border-top:1px solid #8884; }
-  #support h3 { font-size:1.05rem; margin:2rem 0 .5rem; }
-  @media (prefers-color-scheme: dark) {
-    body { background:#121212; color:#ececec; }
-    a { color:#e8b04a; }
-    .sub, .small, footer { color:#aaa; }
-  }
-</style>
+<link rel="preload" href="fonts/PermanentMarker-title.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Barlow-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="ink.css">
+<link rel="stylesheet" href="try.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="hero">
-  <h1>Manga-Verse: Ink</h1>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M8 3H16L19 12L12 21L5 12Z M12 21V13 M10 9H14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/></symbol>
+    <symbol id="i-panels" viewBox="0 0 24 24"><path d="M3 3H21V21H3Z M3 12H21 M13 3V12 M9 12V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3L21 8L12 13L3 8Z M3 12L12 17L21 12 M3 16L12 21L21 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/></symbol>
+    <symbol id="i-page" viewBox="0 0 24 24"><path d="M6 3H14L19 8V21H6Z M14 3V8H19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/></symbol>
+    <symbol id="i-stencil" viewBox="0 0 24 24"><path d="M4 4H20V15H12L7 20V15H4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 7V4H19V7 M12 4V20 M9 20H15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/></symbol>
+    <symbol id="i-try" viewBox="0 0 24 24"><path d="M4 20L5 15L16 4L20 8L9 19Z M14 6L18 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/></symbol>
+    <symbol id="i-tune" viewBox="0 0 24 24"><path d="M6 3V21 M12 3V21 M18 3V21 M3 8H9 M9 15H15 M15 9H21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="./"><picture>
+      <source srcset="img/logo-light.svg" media="(prefers-color-scheme: light)">
+      <img src="img/logo-dark.svg" alt="Manga-Verse" width="172" height="37">
+    </picture></a>
+  </div>
+</header>
+
+<div class="shell">
+
+<nav class="rack" aria-label="Sections">
+  <a href="#pens"><svg aria-hidden="true"><use href="#i-pen"/></svg>Pens</a>
+  <a href="#try"><svg aria-hidden="true"><use href="#i-try"/></svg>Try a pen</a>
+  <a href="#panels"><svg aria-hidden="true"><use href="#i-panels"/></svg>Panels</a>
+  <a href="#layers"><svg aria-hidden="true"><use href="#i-layers"/></svg>Layers</a>
+  <a href="#pages"><svg aria-hidden="true"><use href="#i-page"/></svg>Pages</a>
+  <a href="#stencils"><svg aria-hidden="true"><use href="#i-stencil"/></svg>Stencils</a>
+  <a href="#lettering"><svg aria-hidden="true"><use href="#i-text"/></svg>Lettering</a>
+  <a href="#support"><svg aria-hidden="true"><use href="#i-tune"/></svg>Support</a>
+</nav>
+
+<div class="content">
+
+<div class="hero">
+  <h1 class="brush">Manga-Verse: <span class="ink">Ink</span></h1>
   <p class="lead">Pen and brush inking for manga, on iPad and iPhone. A G-pen, a fude brush, and lines that swell under pressure and taper when you lift.</p>
   <a class="badge" href="https://apps.apple.com/us/app/manga-verse-ink/id6834914060">
     <picture>
-      <source srcset="img/app-store-badge-white.svg" media="(prefers-color-scheme: dark)">
-      <img src="img/app-store-badge-black.svg" alt="Download on the App Store" width="120" height="40">
+      <source srcset="img/app-store-badge-black.svg" media="(prefers-color-scheme: light)">
+      <img src="img/app-store-badge-white.svg" alt="Download on the App Store" width="120" height="40">
     </picture>
   </a>
-  <figure>
-    <img src="img/hero-finished-page-800.webp" srcset="img/hero-finished-page-800.webp 800w, img/hero-finished-page.webp 1600w" sizes="(min-width: 60rem) 57rem, 100vw" fetchpriority="high" width="1600" height="1200" alt="A finished inked manga page open in Manga-Verse: Ink on an iPad.">
+  <figure class="frame" style="margin-top:var(--s4)">
+    <img src="img/hero-finished-page-800.webp" srcset="img/hero-finished-page-800.webp 800w, img/hero-finished-page.webp 1600w" sizes="(min-width: 64rem) 52rem, 100vw" fetchpriority="high" width="1600" height="1200" alt="A finished inked manga page open in Manga-Verse: Ink on an iPad.">
   </figure>
-</header>
+</div>
 
-<main>
+<main id="main">
 
-<section>
-  <h2>Made for manga</h2>
-  <p>Manga-Verse: Ink starts where manga began. The classic pens are tuned for Apple Pencil. On iPhone, draw with a finger, or with Apple Pencil USB-C on the iPhone Duo.</p>
-  <p>Pages live in books on a Bookshelf, with panels, layers, stencils and lettering built in.</p>
+<section id="made" class="split">
+  <div class="copy">
+    <h2>Made for manga</h2>
+    <p>Manga-Verse: Ink starts where manga began. The classic pens are tuned for Apple Pencil. On iPhone, draw with a finger, or with Apple Pencil USB-C on the iPhone Duo.</p>
+    <p>Pages live in books on a Bookshelf, with panels, layers, stencils and lettering built in.</p>
+  </div>
+  <figure class="frame print reveal">
+    <img src="art/world-of-yokai.webp" loading="lazy" width="960" height="600" alt="An old black-and-white woodblock print of a swordsman in a patterned robe, with a serpent coiling behind him.">
+  </figure>
 </section>
 
-<section>
-  <h2>Pens and brushes</h2>
-  <p>Forty-nine tools in a tray: dip pens (G-pen, Kabura pen, Maru pen), brush pens, fude brushes (E-bake, Kasure and more) and markers. 18 come with the app. Adjust each pen's width, pressure response, tapered end, smoothing and line weight.</p>
-  <figure>
+<div class="drip" aria-hidden="true"></div>
+
+<section id="pens" class="split flip">
+  <div class="copy">
+    <h2>Pens and brushes</h2>
+    <p>Forty-nine tools in a tray: dip pens (G-pen, Kabura pen, Maru pen), brush pens, fude brushes (E-bake, Kasure and more) and markers. 18 come with the app. Adjust each pen's width, pressure response, tapered end, smoothing and line weight.</p>
+  </div>
+  <figure class="frame reveal">
     <img src="img/pens-brushes.webp" width="1600" height="1200" loading="lazy" alt="The brush tray in Manga-Verse: Ink, with rows of pens and brushes to choose from.">
   </figure>
 </section>
 
-<section>
-  <h2>Generative brushes</h2>
-  <p>What can ink do beyond paper? Sumi, Comb, Wash, Nijimi, Suminagashi and Drip can. There are also screentone dots that grow with pressure, focus lines, splats, stars and forking ink, and broken nibs that snag, part, blot and skip.</p>
+<section id="try" class="try-embed" aria-labelledby="try-h">
+  <h2 id="try-h">Try a pen</h2>
+  <p class="demo-note"><strong>This is a demo.</strong> It looks and feels close to the app, not the same as the app. <a href="try.html">Open full screen</a></p>
+  <div id="app" data-try data-lazy>
+    <p class="small">The pen demo loads here. You can also <a href="try.html">open it full screen</a>.</p>
+  </div>
+  <noscript>
+    <p>The demo needs JavaScript. With it on, you can scrub a pen over a picture and watch it ink along the edges. Everything stays in your browser. <a href="try.html">Open the demo page</a>.</p>
+  </noscript>
 </section>
 
-<section>
-  <h2>Panels</h2>
-  <p>Cut a page into panels, starting with 7 layouts, up to 4-koma. Cut, merge, move dividers, run a panel to the edge, and set the gutters and border width. Art under Panels shows only inside them. Layers above cross the borders, for balloons and sound effects.</p>
-  <figure>
+<section id="generative" class="split">
+  <div class="tiles solo"><div class="tile">
+    <h2>Generative brushes</h2>
+    <p>What can ink do beyond paper? Sumi, Comb, Wash, Nijimi, Suminagashi and Drip can. There are also screentone dots that grow with pressure, focus lines, splats, stars and forking ink, and broken nibs that snag, part, blot and skip.</p>
+  </div></div>
+  <figure class="frame print reveal">
+    <img src="art/ink-wash.webp" loading="lazy" width="960" height="600" alt="A sketch in soft gray ink washes of a man in round glasses and a cap, sitting at a small round table with a jug.">
+  </figure>
+</section>
+
+<div class="drip" aria-hidden="true"></div>
+
+<section id="panels" class="split flip">
+  <div class="copy">
+    <h2>Panels</h2>
+    <p>Cut a page into panels, starting with 7 layouts, up to 4-koma. Cut, merge, move dividers, run a panel to the edge, and set the gutters and border width. Art under Panels shows only inside them. Layers above cross the borders, for balloons and sound effects.</p>
+  </div>
+  <figure class="frame reveal">
     <img src="img/panels.webp" width="1600" height="1200" loading="lazy" alt="A manga page cut into panels in Manga-Verse: Ink, with the Layers list beside it.">
   </figure>
 </section>
 
-<section>
-  <h2>Layers and pencil</h2>
-  <p>Up to 24 ink layers, by device and page size. Show, hide, lock, fade, merge, rename, reorder or delete them. Under your ink is a Pencil Draft layer with a non-photo blue lead, a red lead and 4 pencil erasers. Hide it any time. Share leaves it out unless you include it.</p>
-</section>
+<div class="tiles solo" id="layers">
+  <section class="tile">
+    <h2>Layers and pencil</h2>
+    <p>Up to 24 ink layers, by device and page size. Show, hide, lock, fade, merge, rename, reorder or delete them. Under your ink is a Pencil Draft layer with a non-photo blue lead, a red lead and 4 pencil erasers. Hide it any time. Share leaves it out unless you include it.</p>
+  </section>
+</div>
 
-<section>
-  <h2>Pages and books</h2>
-  <p>Keep pages in Manga, Comic or Sketchbook books on the Bookshelf. Print sizes B5, A5, B6, US manga and US comic, read right to left or left to right. Share an image, or a black and white PDF of a book.</p>
-  <figure>
+<div class="drip" aria-hidden="true"></div>
+
+<section id="pages" class="split">
+  <div class="copy">
+    <h2>Pages and books</h2>
+    <p>Keep pages in Manga, Comic or Sketchbook books on the Bookshelf. Print sizes B5, A5, B6, US manga and US comic, read right to left or left to right. Share an image, or a black and white PDF of a book.</p>
+  </div>
+  <figure class="frame reveal">
     <img src="img/pages-books.webp" width="1600" height="1200" loading="lazy" alt="Pages of a book shown together in Manga-Verse: Ink.">
   </figure>
 </section>
 
-<section>
-  <h2>Stencils</h2>
-  <p>A ruler for straight lines that keep pressure and taper. Spiral gears, circles and bursts. Speech balloons with no tail, a pointed tail or 3 puffs. Place a shape, then stamp it with your pen.</p>
-  <figure>
+<section id="stencils" class="split flip">
+  <div class="copy">
+    <h2>Stencils</h2>
+    <p>A ruler for straight lines that keep pressure and taper. Spiral gears, circles and bursts. Speech balloons with no tail, a pointed tail or 3 puffs. Place a shape, then stamp it with your pen.</p>
+  </div>
+  <figure class="frame reveal">
     <img src="img/stencils-spiral-gears.webp" width="1600" height="1200" loading="lazy" alt="The Spiral gears stencil drawn on a page in Manga-Verse: Ink.">
   </figure>
 </section>
 
-<section>
-  <h2>Lettering</h2>
-  <p>32 lettering faces for dialogue, sound effects, titles and sci-fi, in English and Japanese. Set them across or in Japanese columns, in white, or in black with an optional white outline. Fit them to a balloon, then stamp.</p>
-  <figure>
+<section id="lettering" class="split">
+  <div class="copy">
+    <h2>Lettering</h2>
+    <p>32 lettering faces for dialogue, sound effects, titles and sci-fi, in English and Japanese. Set them across or in Japanese columns, in white, or in black with an optional white outline. Fit them to a balloon, then stamp.</p>
+  </div>
+  <figure class="frame reveal">
     <img src="img/lettering.webp" width="1600" height="1200" loading="lazy" alt="The Text panel open over a manga page in Manga-Verse: Ink, with a list of lettering faces.">
   </figure>
 </section>
 
-<section>
-  <h2>iCloud sync</h2>
-  <p>Your books appear on your iPad and iPhone through your own iCloud, with the same Apple Account. A page changed on 2 devices keeps both versions. You can switch sync off on the Bookshelf.</p>
-</section>
+<div class="drip" aria-hidden="true"></div>
 
-<section>
-  <h2>SonarPen</h2>
-  <p>Works with SonarPen, a pressure pen for the headphone port (sold separately).</p>
-</section>
+<div class="tiles">
+  <section id="icloud" class="tile">
+    <h2>iCloud sync</h2>
+    <p>Your books appear on your iPad and iPhone through your own iCloud, with the same Apple Account. A page changed on 2 devices keeps both versions. You can switch sync off on the Bookshelf.</p>
+  </section>
+  <section id="sonarpen" class="tile">
+    <h2>SonarPen</h2>
+    <p>Works with SonarPen, a pressure pen for the headphone port (sold separately).</p>
+  </section>
+  <section id="themes" class="tile">
+    <h2>Themes and languages</h2>
+    <p>Themes: Classic Manga, Studio Edition and Neon Tokyo. English and Japanese, and a Right or Left hand setting. Pinch to zoom to 400%, and pan with 2 fingers.</p>
+  </section>
+</div>
 
-<section>
-  <h2>Themes and languages</h2>
-  <p>Themes: Classic Manga, Studio Edition and Neon Tokyo. English and Japanese, and a Right or Left hand setting. Pinch to zoom to 400%, and pan with 2 fingers.</p>
-</section>
-
-<section class="phone">
-  <h2>On iPhone</h2>
-  <p>The same pens and pages fit in your pocket. Draw with a finger, or with Apple Pencil USB-C on the iPhone Duo.</p>
-  <figure>
+<section id="iphone" class="split narrow-fig">
+  <div class="copy">
+    <h2>On iPhone</h2>
+    <p>The same pens and pages fit in your pocket. Draw with a finger, or with Apple Pencil USB-C on the iPhone Duo.</p>
+  </div>
+  <figure class="frame phone-shot reveal">
     <img src="img/iphone-brushes.webp" width="660" height="1434" loading="lazy" alt="The brush tray in Manga-Verse: Ink on an iPhone.">
   </figure>
 </section>
 
-<section>
+<section id="get" class="band">
   <h2>Add what you need</h2>
   <p>Tools, Panels, Books, Layers, Stencils and Text come with the app. Add pen packs, stencil packs, themes or single pens, or get everything with Complete Studio. These are one-time purchases, with no subscription.</p>
   <p>No account, no ads, no tracking.</p>
   <a class="badge" href="https://apps.apple.com/us/app/manga-verse-ink/id6834914060">
     <picture>
-      <source srcset="img/app-store-badge-white.svg" media="(prefers-color-scheme: dark)">
-      <img src="img/app-store-badge-black.svg" alt="Download on the App Store" width="120" height="40" loading="lazy">
+      <source srcset="img/app-store-badge-black.svg" media="(prefers-color-scheme: light)">
+      <img src="img/app-store-badge-white.svg" alt="Download on the App Store" width="120" height="40" loading="lazy">
     </picture>
   </a>
   <p class="companion small">Also from us: <a href="https://apps.apple.com/us/app/manga-verse-origins-of-manga/id6806450104">Manga-Verse: Origins of Manga</a>, the companion app. Follow along on <a href="https://www.instagram.com/mangaverseink">Instagram</a>.</p>
@@ -217,9 +273,13 @@
 
 </main>
 
-<footer>© 2026 A.M. Overtone · <a href="privacy.html">Privacy</a> ·
-<a href="licenses.html">Licenses</a> ·
-<a href="../">Manga-Verse: Origins support</a></footer>
+</div>
+</div>
 
+<footer class="site-foot"><div class="wrap">© 2026 A.M. Overtone · <a href="privacy.html">Privacy</a> ·
+<a href="licenses.html">Licenses</a> ·
+<a href="../">Manga-Verse: Origins support</a></div></footer>
+
+<script src="try.js" defer></script>
 </body>
 </html>
