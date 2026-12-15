@@ -55,6 +55,7 @@ ul{padding-left:1.2rem}
 strong{font-family:var(--font-label);font-weight:700;font-size:1.06em;letter-spacing:.04em}
 h1,h2,h3{font-family:var(--font-display);font-weight:800;font-style:italic;text-transform:uppercase;line-height:1;margin:0 0 var(--s2);overflow-wrap:anywhere}
 h2{font-size:var(--t-h2)}
+#iphone h2{text-wrap:balance}
 h3{font-size:var(--t-h3);color:var(--accent-text)}
 .brush{font-family:var(--font-brush);font-weight:400;font-style:normal;text-transform:none;letter-spacing:0;line-height:1.05}
 .skip{position:absolute;left:var(--s3);top:-4rem;background:var(--signal);color:var(--on-signal);padding:.7rem 1rem;min-height:44px;z-index:30;font:700 1rem var(--font-label);text-transform:uppercase;letter-spacing:.08em}
@@ -136,6 +137,7 @@ figure{margin:0}
 .frame{background:var(--frame);border:1px solid var(--frame-edge);border-top:3px solid var(--signal);border-radius:10px;padding:6px;
   box-shadow:0 14px 30px rgba(0,0,0,.28)}
 .frame img{border-radius:6px;width:100%}
+.frame figcaption{margin:6px 4px 0;font-size:.78rem;line-height:1.3;color:var(--ash);text-align:right}
 .frame.print{background:var(--steel);border-top-color:var(--signal)}
 .frame.phone-shot{max-width:15.5rem}
 @media (max-width:30rem){.frame{padding:4px;border-radius:8px}}
@@ -165,11 +167,11 @@ main section{margin:0}
   clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
 .band p.small{margin:var(--s3) 0 0}
 
-/* Ink-drip divider: one 480 px tile, drawn as a mask in the accent color */
-.drip{height:34px;margin:0;background:var(--signal);
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 34'%3E%3Crect width='480' height='7'/%3E%3Cpath d='M60 5h8v18a4 4 0 0 1-8 0zM170 5h6v10a3 3 0 0 1-6 0zM262 5h10v28a5 5 0 0 1-10 0zM380 5h7v14a3.5 3.5 0 0 1-7 0z'/%3E%3C/svg%3E") repeat-x 0 0/480px 34px;
-  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 34'%3E%3Crect width='480' height='7'/%3E%3Cpath d='M60 5h8v18a4 4 0 0 1-8 0zM170 5h6v10a3 3 0 0 1-6 0zM262 5h10v28a5 5 0 0 1-10 0zM380 5h7v14a3.5 3.5 0 0 1-7 0z'/%3E%3C/svg%3E") repeat-x 0 0/480px 34px}
-@media (max-width:30rem){.drip{height:24px;-webkit-mask-size:340px 24px;mask-size:340px 24px}}
+/* Ruler divider (the stencil ruler): a thin edge with fine ticks, long at 5 and longest at 10. One 100 px tile, drawn as a mask in the accent color. Class name .drip kept. */
+.drip{height:25px;margin:0;background:var(--signal);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 25'%3E%3Crect width='100' height='3.5'/%3E%3Cpath d='M0 3h1.5v22H0zM10 3h1.5v8H10zM20 3h1.5v8H20zM30 3h1.5v8H30zM40 3h1.5v8H40zM50 3h1.5v15H50zM60 3h1.5v8H60zM70 3h1.5v8H70zM80 3h1.5v8H80zM90 3h1.5v8H90z'/%3E%3C/svg%3E") repeat-x 0 0/100px 25px;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 25'%3E%3Crect width='100' height='3.5'/%3E%3Cpath d='M0 3h1.5v22H0zM10 3h1.5v8H10zM20 3h1.5v8H20zM30 3h1.5v8H30zM40 3h1.5v8H40zM50 3h1.5v15H50zM60 3h1.5v8H60zM70 3h1.5v8H70zM80 3h1.5v8H80zM90 3h1.5v8H90z'/%3E%3C/svg%3E") repeat-x 0 0/100px 25px}
+@media (max-width:30rem){.drip{height:20px;-webkit-mask-size:80px 20px;mask-size:80px 20px}}
 
 /* Support: the App Store Support URL lives here (#support) */
 #support{margin-top:var(--s5);padding:var(--s5) var(--s4);background:var(--deck);border:1px solid var(--line);border-top:3px solid var(--signal)}
