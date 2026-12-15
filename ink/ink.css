@@ -14,6 +14,8 @@
 @font-face{font-family:"Barlow Condensed";font-weight:800;font-style:italic;font-display:swap;src:url(fonts/BarlowCondensed-ExtraBoldItalic.woff2) format("woff2")}
 @font-face{font-family:"Barlow Condensed";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/BarlowCondensed-Bold.woff2) format("woff2")}
 @font-face{font-family:"Barlow";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/Barlow-Regular.woff2) format("woff2")}
+/* Edo SZ (the app's Brush lettering face): capitals only, and a few marks are blank in the file, so the range leaves them to Permanent Marker */
+@font-face{font-family:"Edo SZ";font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0020-0022,U+0026-0027,U+002B-002E,U+0030-0039,U+003F,U+0041-005A,U+0061-007A;src:url(fonts/EdoSZ.ttf) format("truetype")}
 @font-face{font-family:"Permanent Marker";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/PermanentMarker-title.woff2) format("woff2")}
 
 :root{
@@ -25,7 +27,7 @@
   --font-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
   --font-label:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
   --font-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --font-brush:"Permanent Marker","Marker Felt","Segoe Print",cursive;
+  --font-brush:"Edo SZ","Permanent Marker","Marker Felt","Segoe Print",cursive;
   --s1:.25rem; --s2:.5rem; --s3:1rem; --s4:1.5rem; --s5:2.5rem; --s6:4rem;
   --t-sm:.95rem; --t-body:1.0625rem; --t-lead:1.25rem; --t-h3:1.4rem;
   --t-h2:clamp(1.9rem,5vw,2.7rem); --t-h1:clamp(2.7rem,11vw,5.6rem);
@@ -154,6 +156,10 @@ main section{margin:0}
   .split.narrow-fig{grid-template-columns:minmax(0,1fr) minmax(0,16rem)}
 }
 
+/* The iPhone Duo tabletop picture is wider than a phone shot */
+#iphone .frame{max-width:22rem}
+@media (min-width:56rem){#iphone.narrow-fig{grid-template-columns:minmax(0,1fr) minmax(0,22rem)}}
+
 /* Pen-card tiles: cut corner, amber top rule, like the app's info card */
 .tiles{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));padding:var(--s4) 0}
 .tile{background:var(--steel);border-top:3px solid var(--signal);padding:var(--s4);
@@ -173,6 +179,23 @@ main section{margin:0}
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 25'%3E%3Crect width='100' height='3.5'/%3E%3Cpath d='M0 3h1.5v22H0zM10 3h1.5v8H10zM20 3h1.5v8H20zM30 3h1.5v8H30zM40 3h1.5v8H40zM50 3h1.5v15H50zM60 3h1.5v8H60zM70 3h1.5v8H70zM80 3h1.5v8H80zM90 3h1.5v8H90z'/%3E%3C/svg%3E") repeat-x 0 0/100px 25px;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 25'%3E%3Crect width='100' height='3.5'/%3E%3Cpath d='M0 3h1.5v22H0zM10 3h1.5v8H10zM20 3h1.5v8H20zM30 3h1.5v8H30zM40 3h1.5v8H40zM50 3h1.5v15H50zM60 3h1.5v8H60zM70 3h1.5v8H70zM80 3h1.5v8H80zM90 3h1.5v8H90z'/%3E%3C/svg%3E") repeat-x 0 0/100px 25px}
 @media (max-width:30rem){.drip{height:20px;-webkit-mask-size:80px 20px;mask-size:80px 20px}}
+
+/* App icons: the other Manga-Verse apps, with the iOS icon corner */
+.apps-title{margin:var(--s4) 0 var(--s2)}
+.apps{list-style:none;padding:0;margin:0;display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))}
+.apps li{display:flex}
+.app{flex:1 1 auto;display:flex;align-items:center;gap:var(--s3);padding:var(--s2) var(--s3);background:var(--deck);border:1px solid var(--line);color:var(--bone);text-decoration:none;min-height:104px}
+.app img{width:72px;height:72px;flex:none;border-radius:22.37%}
+.app strong{display:block;font-size:1.15rem;line-height:1.2}
+.app .meta{display:block;color:var(--ash);font-size:var(--t-sm);margin-top:2px}
+.app:hover{background:var(--void)}
+.app:hover strong{color:var(--accent-text)}
+
+/* Instagram link: a larger target, black and white icon */
+.social{display:flex;align-items:center;gap:var(--s3);width:fit-content;max-width:100%;margin:var(--s4) 0 0;padding:var(--s3) var(--s4);min-height:64px;background:var(--deck);border:1px solid var(--line);border-left:3px solid var(--signal);color:var(--bone);text-decoration:none;font:800 italic 1.5rem/1 var(--font-display);letter-spacing:.04em}
+.social svg{width:36px;height:36px;flex:none}
+.social:hover{background:var(--void);color:var(--accent-text)}
+.social:focus-visible{outline-offset:3px}
 
 /* Holiday codes */
 #codes{margin-top:var(--s5)}
