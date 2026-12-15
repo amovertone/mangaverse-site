@@ -62,6 +62,11 @@
     <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 7V4H19V7 M12 4V20 M9 20H15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/></symbol>
     <symbol id="i-try" viewBox="0 0 24 24"><path d="M4 20L5 15L16 4L20 8L9 19Z M14 6L18 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/></symbol>
     <symbol id="i-tune" viewBox="0 0 24 24"><path d="M6 3V21 M12 3V21 M18 3V21 M3 8H9 M9 15H15 M15 9H21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/></symbol>
+    <symbol id="i-brush" viewBox="0 0 24 24"><path d="M9 2H15V10H9Z M9 10L12 22L15 10 M9 6H15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3L18 12V16A6 6 0 0 1 6 16V12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><path d="M4 4H10V10H4Z M14 4H20V10H14Z M4 14H10V20H4Z M14 14H20V20H14Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M8 3H16V21H8Z M11 18H13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/></symbol>
+    <symbol id="i-add" viewBox="0 0 24 24"><path d="M4 4H20V20H4Z M12 8V16 M8 12H16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/></symbol>
   </defs>
 </svg>
 
@@ -77,13 +82,18 @@
 <div class="shell">
 
 <nav class="rack" aria-label="Sections">
+  <a href="#made"><svg aria-hidden="true"><use href="#i-brush"/></svg>Manga</a>
   <a href="#pens"><svg aria-hidden="true"><use href="#i-pen"/></svg>Pens</a>
-  <a href="#try"><svg aria-hidden="true"><use href="#i-try"/></svg>Try a pen</a>
+  <a href="#try"><svg aria-hidden="true"><use href="#i-try"/></svg>Try</a>
+  <a href="#generative"><svg aria-hidden="true"><use href="#i-drop"/></svg>Generative</a>
   <a href="#panels"><svg aria-hidden="true"><use href="#i-panels"/></svg>Panels</a>
   <a href="#layers"><svg aria-hidden="true"><use href="#i-layers"/></svg>Layers</a>
   <a href="#pages"><svg aria-hidden="true"><use href="#i-page"/></svg>Pages</a>
   <a href="#stencils"><svg aria-hidden="true"><use href="#i-stencil"/></svg>Stencils</a>
   <a href="#lettering"><svg aria-hidden="true"><use href="#i-text"/></svg>Lettering</a>
+  <a href="#icloud" data-sections="icloud sonarpen themes"><svg aria-hidden="true"><use href="#i-more"/></svg>More</a>
+  <a href="#iphone"><svg aria-hidden="true"><use href="#i-phone"/></svg>iPhone</a>
+  <a href="#get"><svg aria-hidden="true"><use href="#i-add"/></svg>Add</a>
   <a href="#support"><svg aria-hidden="true"><use href="#i-tune"/></svg>Support</a>
 </nav>
 
@@ -280,6 +290,7 @@
 <a href="licenses.html">Licenses</a> ·
 <a href="../">Manga-Verse: Origins support</a></div></footer>
 
+<script src="nav.js" defer></script>
 <script src="try.js" defer></script>
 </body>
 </html>

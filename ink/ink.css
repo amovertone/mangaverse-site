@@ -86,20 +86,35 @@ h3{font-size:var(--t-h3);color:var(--accent-text)}
 .rack svg{width:22px;height:22px;flex:none}
 .rack a:hover{color:var(--accent-text)}
 @media (min-width:64rem){
-  .rack{position:sticky;top:var(--s4);left:auto;right:auto;bottom:auto;align-self:start;margin-top:var(--s5);flex-direction:column;overflow:visible;
+  .rack{position:sticky;top:var(--s4);left:auto;right:auto;bottom:auto;align-self:start;margin-top:var(--s5);flex-direction:column;overflow:hidden auto;max-height:calc(100vh - 2*var(--s4));
     border:1px solid var(--line);border-top:3px solid var(--signal);padding:var(--s2) 0;
     clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)}
-  .rack a{flex:none;min-height:64px}
+  .rack a{flex:none;min-height:58px}
   .rack a:hover{background:var(--deck)}
 }
-/* A section you jumped to lights its rack item (no script: :has and :target) */
-body:has(#pens:target) .rack a[href="#pens"],
-body:has(#panels:target) .rack a[href="#panels"],
-body:has(#layers:target) .rack a[href="#layers"],
-body:has(#pages:target) .rack a[href="#pages"],
-body:has(#stencils:target) .rack a[href="#stencils"],
-body:has(#lettering:target) .rack a[href="#lettering"],
-body:has(#support:target) .rack a[href="#support"]{background:var(--signal);color:var(--on-signal)}
+/* The selected tool: amber icon, amber edge, soft glow. nav.js sets aria-current as you scroll. */
+.rack a{position:relative}
+.rack a[aria-current]{color:var(--accent-text);box-shadow:inset 0 3px 0 var(--signal)}
+.rack a[aria-current] svg{filter:drop-shadow(0 0 6px var(--glow))}
+@media (min-width:64rem){.rack a[aria-current]{box-shadow:inset 3px 0 0 var(--signal);background:var(--deck)}}
+@media (prefers-reduced-motion:no-preference){
+  .rack a{transition:color .18s ease,box-shadow .18s ease,background-color .18s ease}
+  .rack svg{transition:filter .18s ease}
+}
+@media (prefers-reduced-motion:reduce){.rack a[aria-current] svg{filter:none}}
+/* Without script, a section you jumped to lights its rack item (:has and :target) */
+html:not(.nav-js) body:has(#made:target) .rack a[href="#made"],
+html:not(.nav-js) body:has(#pens:target) .rack a[href="#pens"],
+html:not(.nav-js) body:has(#try:target) .rack a[href="#try"],
+html:not(.nav-js) body:has(#generative:target) .rack a[href="#generative"],
+html:not(.nav-js) body:has(#panels:target) .rack a[href="#panels"],
+html:not(.nav-js) body:has(#layers:target) .rack a[href="#layers"],
+html:not(.nav-js) body:has(#pages:target) .rack a[href="#pages"],
+html:not(.nav-js) body:has(#stencils:target) .rack a[href="#stencils"],
+html:not(.nav-js) body:has(#lettering:target) .rack a[href="#lettering"],
+html:not(.nav-js) body:has(#iphone:target) .rack a[href="#iphone"],
+html:not(.nav-js) body:has(#get:target) .rack a[href="#get"],
+html:not(.nav-js) body:has(#support:target) .rack a[href="#support"]{color:var(--accent-text);box-shadow:inset 0 3px 0 var(--signal)}
 
 /* Hero */
 .hero{padding:var(--s5) 0 var(--s4);background:radial-gradient(circle at 1px 1px,var(--dot) 1px,transparent 1.6px) 0 0/10px 10px}
