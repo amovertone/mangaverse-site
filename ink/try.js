@@ -7,26 +7,15 @@
   var host = document.querySelector('[data-try]');
   if (!host) return;
   var TPL = `  <div class="demo">
-    <div class="stagecol">
-      <div id="stage" class="stage" tabindex="0" role="group" aria-label="Drawing area. Draw with a mouse, finger or pen. With the keyboard, use the arrow keys to move the pen, Space to put it down or lift it, and Escape to lift it.">
-        <canvas id="pic" aria-hidden="true"></canvas>
-        <canvas id="ink" aria-hidden="true"></canvas>
-        <div id="ring" class="ring" aria-hidden="true"></div>
-      </div>
-      <p id="credit" class="small credit">Sample: A Day in the Life, Okamoto Ippei, 1924. Public domain.</p>
-    </div>
-
     <form class="controls" autocomplete="off">
-      <p id="status" class="status" role="status" aria-live="polite">Loading the sample picture.</p>
-
+    <div class="bar">
       <fieldset>
         <legend>Picture</legend>
         <div class="row">
-          <button type="button" id="sample" class="btn">Use the sample</button>
-          <label class="btn filebtn" for="file">Choose a picture</label>
+          <button type="button" id="sample" class="btn">Use sample</button>
+          <label class="btn filebtn" for="file">Upload</label>
           <input type="file" id="file" accept="image/*">
         </div>
-        <p class="small">Your picture stays in your browser. It is never uploaded or sent anywhere.</p>
       </fieldset>
 
       <fieldset>
@@ -34,9 +23,8 @@
         <div class="chips">
           <label class="chip"><input type="radio" name="pen" value="outline" checked><span>Outline</span></label>
           <label class="chip"><input type="radio" name="pen" value="trace"><span>Trace</span></label>
-          <label class="chip"><input type="radio" name="pen" value="plain"><span>Plain pen</span></label>
+          <label class="chip"><input type="radio" name="pen" value="plain"><span>Pen</span></label>
         </div>
-        <p id="penhelp" class="small"></p>
       </fieldset>
 
       <fieldset id="k-outline">
@@ -61,16 +49,36 @@
           <label class="chip"><input type="radio" name="press" value="light" checked><span>Light</span></label>
           <label class="chip"><input type="radio" name="press" value="firm"><span>Firm</span></label>
         </div>
-        <p id="presshint" class="small">With a pen that reports pressure, the pen's own pressure is used.</p>
       </fieldset>
 
-      <div class="row">
-        <button type="button" id="sweep" class="btn">Sweep the picture</button>
-        <button type="button" id="clear" class="btn">Clear</button>
-        <button type="button" id="save" class="btn">Save as picture</button>
-      </div>
+      <fieldset class="g-act">
+        <legend>Actions</legend>
+        <div class="row">
+          <button type="button" id="sweep" class="btn">Sweep</button>
+          <button type="button" id="clear" class="btn">Clear</button>
+          <button type="button" id="save" class="btn">Save</button>
+        </div>
+      </fieldset>
+    </div>
+    <div class="foot">
       <label class="check"><input type="checkbox" id="show" checked><span>Show the picture under the ink</span></label>
+      <p id="status" class="status" role="status" aria-live="polite">Loading the sample picture.</p>
+      <p id="penhelp" class="small penhelp"></p>
+    </div>
     </form>
+
+    <div class="stagecol">
+      <div id="stage" class="stage" tabindex="0" role="group" aria-label="Drawing area. Draw with a mouse, finger or pen. With the keyboard, use the arrow keys to move the pen, Space to put it down or lift it, and Escape to lift it.">
+        <canvas id="pic" aria-hidden="true"></canvas>
+        <canvas id="ink" aria-hidden="true"></canvas>
+        <div id="ring" class="ring" aria-hidden="true"></div>
+      </div>
+      <div class="notes">
+        <p id="credit" class="small">Sample: detail, Susano-o no Mikoto Killing the Eight-headed Dragon, Torii Kiyomasu II, 1748. Public domain.</p>
+        <p class="small">Your picture stays in your browser. It is never uploaded or sent anywhere.</p>
+        <p id="presshint" class="small">With a pen that reports pressure, the pen's own pressure is used.</p>
+      </div>
+    </div>
   </div>`;
 
   function start() {
@@ -411,7 +419,7 @@
     var inputs = document.querySelectorAll('input[name=' + name + ']'), i;
     for (i = 0; i < inputs.length; i++) inputs[i].addEventListener('change', function (e) { fn(e.target.value); });
   }
-  bindRadios('pen', function (v) { pen = v; last = null; showPen(); say(v === 'outline' ? 'Outline pen.' : v === 'trace' ? 'Trace pen.' : 'Plain pen.'); });
+  bindRadios('pen', function (v) { pen = v; last = null; showPen(); say(v === 'outline' ? 'Outline pen.' : v === 'trace' ? 'Trace pen.' : 'Pen.'); });
   bindRadios('ko', function (v) { kO = v; });
   bindRadios('kt', function (v) { kT = v; });
   bindRadios('press', function (v) { press = v; });
@@ -472,7 +480,7 @@
     var s = Math.min(1, MAXSIDE / Math.max(w0, h0));
     W = Math.max(1, Math.round(w0 * s)); H = Math.max(1, Math.round(h0 * s)); U = W / 700;
     picC.width = inkC.width = W; picC.height = inkC.height = H;
-    stage.style.setProperty('--r', (W / H).toFixed(4));
+    stage.style.setProperty('--r', (W / H).toFixed(4)); stage.parentNode.style.setProperty('--r', (W / H).toFixed(4));
     pctx.fillStyle = '#fff'; pctx.fillRect(0, 0, W, H); pctx.drawImage(src, 0, 0, W, H);
     $('credit').textContent = credit;
     kmoved = false; kx = W / 2; ky = H / 2; ring.className = 'ring';
@@ -486,9 +494,9 @@
   }
   function loadSample() {
     var im = new Image();
-    im.onload = function () { fit(im, im.naturalWidth, im.naturalHeight, 'Sample: A Day in the Life, Okamoto Ippei, 1924. Public domain.'); };
+    im.onload = function () { fit(im, im.naturalWidth, im.naturalHeight, 'Sample: detail, Susano-o no Mikoto Killing the Eight-headed Dragon, Torii Kiyomasu II, 1748. Public domain.'); };
     im.onerror = function () { say('The sample picture could not be loaded.'); };
-    im.src = 'img/try-sample.webp';
+    im.src = 'art/world-of-yokai.webp';
   }
   function loadFile(f) {
     if (f.size > MAXFILE) { say('That picture is too large. Try one under 30 MB.'); return; }
