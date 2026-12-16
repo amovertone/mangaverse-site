@@ -29,6 +29,7 @@
 .bar>fieldset:first-child{padding-left:0}
 .bar>fieldset+fieldset::before{content:"";position:absolute;left:0;top:.1rem;bottom:0;width:2px;background:var(--line);transform:skewX(-14deg)}
 .g-act{margin-left:0}
+.more{display:none}
 .foot{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.3fr);gap:var(--s2) var(--s4);align-items:start;border-top:1px solid var(--line);padding-top:var(--s3)}
 .controls .foot>*{margin:0;font-size:.85rem;line-height:1.4}
 .controls .foot .check{align-items:flex-start;line-height:20px}
@@ -73,14 +74,27 @@ body:has(#try:target) .rack a[href="#try"]{background:var(--signal);color:var(--
 .try-embed .demo-note a{white-space:nowrap}
 @media (max-width:900px){
   .stagecol{order:-1}
-  .bar{flex-direction:column;align-items:stretch;gap:var(--s4)}
-  .bar>fieldset,.bar>fieldset:first-child{padding:0}
-  .bar>fieldset+fieldset{padding-top:var(--s4)}
+  /* mini bar: pen choice and Sweep / Clear / Save always visible; Picture, Reach, Hatch, Press, the picture checkbox and the help text sit behind More */
+  .bar{flex-direction:column;align-items:stretch;gap:var(--s2)}
+  .bar>fieldset,.bar>fieldset:first-child{padding:0;order:4}
+  .bar>fieldset+fieldset{padding-top:var(--s3)}
   .bar>fieldset+fieldset::before{left:0;right:0;top:0;bottom:auto;width:auto;height:2px;transform:none}
-  .g-act{margin-left:0}
+  .bar>.g-pen{order:1}
+  .bar>.g-act{order:2;margin-left:0}
+  .bar>.g-pen,.bar>.g-act{padding-top:0}
+  .bar>.g-pen::before,.bar>.g-act::before{display:none}
+  .g-pen>legend,.g-act>legend{position:absolute;float:none;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .g-pen .chips,.g-act .row{flex-wrap:nowrap;gap:6px}
+  .more{order:3;display:flex;justify-content:space-between;align-items:center;min-height:44px;margin-top:var(--s1,4px);padding:0 2px;background:none;border:0;border-top:1px solid var(--line);color:var(--ash);cursor:pointer;font:700 .8rem/1 var(--font-label);letter-spacing:.14em;text-transform:uppercase}
+  .more b{color:var(--accent-text);font:700 1.3rem/1 var(--font-label)}
+  .more:focus-visible{outline:2px solid var(--bone);outline-offset:2px}
+  .demo:not(.open) .bar>fieldset:not(.g-pen):not(.g-act),
+  .demo:not(.open) .foot .check,.demo:not(.open) .foot .penhelp,
+  .demo:not(.open) .notes p:nth-child(n+2){display:none}
+  .demo:not(.open) .foot{border-top:0;padding-top:0}
   .foot{grid-template-columns:1fr}
   .controls{--bh:44px;gap:var(--s3) var(--s4)}
-  .controls .btn,.chip span{font-size:.88rem;padding:0 20px}
+  .controls .btn,.chip span{font-size:.88rem;padding:0 14px}
   legend{font-size:.75rem}
   .notes{grid-template-columns:1fr;width:100%;gap:var(--s3)}
   .notes p,.notes p:first-child{padding:0}

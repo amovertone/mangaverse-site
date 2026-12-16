@@ -18,7 +18,7 @@
         </div>
       </fieldset>
 
-      <fieldset>
+      <fieldset class="g-pen">
         <legend>Pen</legend>
         <div class="chips">
           <label class="chip"><input type="radio" name="pen" value="outline" checked><span>Outline</span></label>
@@ -59,6 +59,7 @@
           <button type="button" id="save" class="btn">Save</button>
         </div>
       </fieldset>
+      <button type="button" id="more" class="more" aria-expanded="false"><span class="mt">More</span><b aria-hidden="true">+</b></button>
     </div>
     <div class="foot">
       <label class="check"><input type="checkbox" id="show" checked><span>Show the picture under the ink</span></label>
@@ -84,6 +85,13 @@
   function start() {
     host.innerHTML = TPL;
   var $ = function (id) { return document.getElementById(id); };
+  var moreBtn = $('more');
+  moreBtn.addEventListener('click', function () {
+    var open = host.querySelector('.demo').classList.toggle('open');
+    moreBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    moreBtn.querySelector('.mt').textContent = open ? 'Less' : 'More';
+    moreBtn.querySelector('b').textContent = open ? '\u2212' : '+';
+  });
   var stage = $('stage'), picC = $('pic'), inkC = $('ink'), ring = $('ring'), stat = $('status');
   var pctx = picC.getContext('2d'), ictx = inkC.getContext('2d');
   var MAXSIDE = 960, MAXFILE = 30e6, MAXPIX = 40e6;
