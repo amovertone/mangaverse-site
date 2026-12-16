@@ -1,4 +1,4 @@
-/* Try a pen: a small demo of two Manga-Verse: Ink pens (Outline and Trace) plus a plain pen.
+/* Try a pen: a small demo of two Manga-Verse: Ink pens (Outline and Trace).
    It is a demo that looks and feels close to the app, not the same as the app.
    Everything runs in this page. A picture you choose is read in your browser and is never sent anywhere:
    no network calls, no storage. No libraries. */
@@ -23,7 +23,6 @@
         <div class="chips">
           <label class="chip"><input type="radio" name="pen" value="outline" checked><span>Outline</span></label>
           <label class="chip"><input type="radio" name="pen" value="trace"><span>Trace</span></label>
-          <label class="chip"><input type="radio" name="pen" value="plain"><span>Pen</span></label>
         </div>
       </fieldset>
 
@@ -75,7 +74,7 @@
         <div id="ring" class="ring" aria-hidden="true"></div>
       </div>
       <div class="notes">
-        <p id="credit" class="small">Sample: detail, Susano-o no Mikoto Killing the Eight-headed Dragon, Torii Kiyomasu II, 1748. Public domain.</p>
+        <p id="credit" class="small">Learn from the Mangaka Masters: Susano-o no Mikoto Killing the Eight-headed Dragon, Torii Kiyomasu II, 1748. Public domain.</p>
         <p class="small">Your picture stays in your browser. It is never uploaded or sent anywhere.</p>
         <p id="presshint" class="small">With a pen that reports pressure, the pen's own pressure is used.</p>
       </div>
@@ -410,8 +409,7 @@
 
   var HELP = {
     outline: 'Inks only the picture’s edges near your pen. A light press takes the strong edges, a firm press adds the faint ones.',
-    trace: 'Hatch lines that follow the picture appear around your pen: more where it is dark, none on white.',
-    plain: 'Draws where you draw, for comparison.'
+    trace: 'Hatch lines that follow the picture appear around your pen: more where it is dark, none on white.'
   };
   function showPen() {
     $('k-outline').hidden = pen !== 'outline';
@@ -427,7 +425,7 @@
     var inputs = document.querySelectorAll('input[name=' + name + ']'), i;
     for (i = 0; i < inputs.length; i++) inputs[i].addEventListener('change', function (e) { fn(e.target.value); });
   }
-  bindRadios('pen', function (v) { pen = v; last = null; showPen(); say(v === 'outline' ? 'Outline pen.' : v === 'trace' ? 'Trace pen.' : 'Pen.'); });
+  bindRadios('pen', function (v) { pen = v; last = null; showPen(); say(v === 'outline' ? 'Outline pen.' : 'Trace pen.'); });
   bindRadios('ko', function (v) { kO = v; });
   bindRadios('kt', function (v) { kT = v; });
   bindRadios('press', function (v) { press = v; });
@@ -458,8 +456,6 @@
   // Sweep: a built-in zigzag over the whole picture, so you can see the pen at work without steering it.
   $('sweep').addEventListener('click', function () {
     if (!F) return;
-    // The plain Pen draws exactly where it is told, so a sweep with it is only a zigzag of lines. Sweep with Outline instead.
-    if (pen === 'plain') { document.querySelector('input[name=pen][value=outline]').checked = true; pen = 'outline'; last = null; showPen(); }
     var my = ++token, R = pen === 'outline' ? outlineReach() : pen === 'trace' ? traceReach() : 40 * U;
     var gap = Math.max(6 * U, R * (pen === 'plain' ? 1 : 1.3)), step = Math.max(2 * U, R * 0.3), pts = [], y, x, dir = 1, row = 0;
     for (y = gap / 2; y < H; y += gap, row++) {
@@ -504,7 +500,7 @@
   }
   function loadSample() {
     var im = new Image();
-    im.onload = function () { fit(im, im.naturalWidth, im.naturalHeight, 'Sample: detail, Susano-o no Mikoto Killing the Eight-headed Dragon, Torii Kiyomasu II, 1748. Public domain.'); };
+    im.onload = function () { fit(im, im.naturalWidth, im.naturalHeight, 'Learn from the Mangaka Masters: Susano-o no Mikoto Killing the Eight-headed Dragon, Torii Kiyomasu II, 1748. Public domain.'); };
     im.onerror = function () { say('The sample picture could not be loaded.'); };
     im.src = 'art/world-of-yokai.webp';
   }
