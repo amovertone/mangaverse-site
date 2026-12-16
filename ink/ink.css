@@ -34,13 +34,36 @@
   --cut:14px; --rack-w:5.75rem;
 }
 @media (prefers-color-scheme:light){
-  :root{
+  :root:not([data-theme=dark]){
+    color-scheme:light;
     --void:#CFCAC0; --deck:#F1EFE9; --steel:#E2DFD7; --bone:#141821; --ash:#3F4654;
     --signal:#FFB800; --on-signal:#141821; --accent-text:#5E3C00;
     --line:rgba(20,24,33,.22); --glow:rgba(20,24,33,.18); --dot:rgba(20,24,33,.08);
-    --frame:#CFCAC0; --frame-edge:rgba(20,24,33,.3);
+    --frame:#CFCAC0; --frame-edge:rgba(20,24,33,.3); --ink-word:#4A5160;
   }
+  :root:not([data-theme=dark]) .for-dark{display:none}
+  :root:not([data-theme=dark]) .for-light{display:block}
+  :root:not([data-theme=dark]) .theme-toggle svg{transform:rotate(180deg)}
 }
+:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=light]{
+  color-scheme:light;
+  --void:#CFCAC0; --deck:#F1EFE9; --steel:#E2DFD7; --bone:#141821; --ash:#3F4654;
+  --signal:#FFB800; --on-signal:#141821; --accent-text:#5E3C00;
+  --line:rgba(20,24,33,.22); --glow:rgba(20,24,33,.18); --dot:rgba(20,24,33,.08);
+  --frame:#CFCAC0; --frame-edge:rgba(20,24,33,.3); --ink-word:#4A5160;
+}
+:root[data-theme=light] .for-dark{display:none}
+:root[data-theme=light] .for-light{display:block}
+:root[data-theme=light] .theme-toggle svg{transform:rotate(180deg)}
+.for-light{display:none}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* Yin-yang switch in the header: it turns over between dark and light */
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border-radius:50%;background:var(--steel);border:1px solid var(--line);color:var(--bone);cursor:pointer;flex:none}
+.theme-toggle svg{width:24px;height:24px}
+.theme-toggle svg{transition:transform .3s ease}
+.theme-toggle:hover{border-color:var(--signal);color:var(--accent-text)}
+@media (prefers-reduced-motion:reduce){.theme-toggle svg{transition:none}}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -123,7 +146,7 @@ html:not(.nav-js) body:has(#support:target) .rack a[href="#support"]{color:var(-
 /* Hero */
 .hero{padding:var(--s5) 0 var(--s4);background:radial-gradient(circle at 1px 1px,var(--dot) 1px,transparent 1.6px) 0 0/10px 10px}
 .hero h1{font-size:var(--t-h1);margin:0 0 var(--s3)}
-.hero h1 .ink{color:var(--accent-text)}
+.hero h1 .ink{color:var(--ink-word,var(--accent-text))}
 .lead{font-size:var(--t-lead);max-width:38rem;margin:0 0 var(--s4)}
 
 /* Buttons and the store badge */
@@ -200,7 +223,7 @@ main section{margin:0}
 /* Holiday codes */
 #codes{margin-top:var(--s5)}
 .codes{list-style:none;padding:0;margin:var(--s3) 0 0;display:grid;gap:var(--s2)}
-.codes li{display:grid;grid-template-columns:minmax(10rem,max-content) 1fr;gap:var(--s3);align-items:baseline;background:var(--steel);border-left:3px solid var(--signal);padding:var(--s2) var(--s3)}
+.codes li{display:grid;grid-template-columns:minmax(10rem,max-content) 1fr;gap:var(--s3);align-items:center;background:var(--steel);border-left:3px solid var(--signal);padding:var(--s2) var(--s3)}
 .codes code{font:800 1.25rem/1.2 var(--font-label);letter-spacing:.12em;color:var(--accent-text)}
 .codes .ends{display:block;color:var(--ash);font-size:var(--t-sm)}
 @media (max-width:40rem){.codes li{grid-template-columns:1fr;gap:.15rem}}

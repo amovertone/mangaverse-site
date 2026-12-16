@@ -21,16 +21,15 @@
 <meta name="twitter:image" content="https://mangaverseink.com/img/og-image.jpg">
 <meta name="twitter:image:alt" content="Manga-Verse logo above a row of cream-colored brushes and pens on a dark background.">
 <link rel="preload" href="fonts/EdoSZ.ttf" as="font" type="font/ttf" crossorigin>
+<script>try{var t=localStorage.getItem("ink-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="ink.css">
 </head>
 <body class="plain">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap">
-    <a class="logo" href="./" target="_blank" rel="noopener"><picture>
-      <source srcset="img/logo-light.svg" media="(prefers-color-scheme: light)">
-      <img src="img/logo-dark.svg" alt="Manga-Verse: Ink home" width="172" height="37">
-    </picture></a>
+    <a class="logo" href="./" target="_blank" rel="noopener"><img class="for-dark" src="img/logo-dark.svg" alt="Manga-Verse: Ink home" width="172" height="37"><img class="for-light" src="img/logo-light.svg" alt="Manga-Verse: Ink home" width="172" height="37"></a>
+    <button type="button" class="theme-toggle" aria-pressed="false" title="Light mode"><span class="sr-only">Light mode</span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill-rule="evenodd" fill="currentColor" d="M12 3A9 9 0 0 0 12 21A4.5 4.5 0 0 1 12 12A4.5 4.5 0 0 0 12 3Z M13.5 7.5A1.5 1.5 0 1 0 10.5 7.5A1.5 1.5 0 1 0 13.5 7.5Z"/><circle cx="12" cy="16.5" r="1.5" fill="currentColor"/></svg></button>
   </div>
 </header>
 <main id="main" class="doc">
@@ -108,5 +107,6 @@ MIT License (the license text is included in the app, under About, Licenses).</p
 
 <footer class="site-foot"><div class="wrap">© 2026 A.M. Overtone · <a href="index.html" target="_blank" rel="noopener">Ink</a> ·
 <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></div></footer>
+<script src="theme.js" defer></script>
 </body>
 </html>
