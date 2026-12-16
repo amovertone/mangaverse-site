@@ -76,6 +76,7 @@ a{color:var(--accent-text);text-underline-offset:.18em}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:2px solid var(--bone);outline-offset:3px;box-shadow:0 0 0 6px var(--glow)}
 p,ul{max-width:40rem;margin:0 0 var(--s3)}
+p{text-wrap:pretty}
 ul{padding-left:1.2rem}
 strong{font-family:var(--font-label);font-weight:700;font-size:1.06em;letter-spacing:.04em}
 h1,h2,h3{font-family:var(--font-display);font-weight:800;font-style:italic;text-transform:uppercase;line-height:1;margin:0 0 var(--s2);overflow-wrap:anywhere}
