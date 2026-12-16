@@ -458,6 +458,8 @@
   // Sweep: a built-in zigzag over the whole picture, so you can see the pen at work without steering it.
   $('sweep').addEventListener('click', function () {
     if (!F) return;
+    // The plain Pen draws exactly where it is told, so a sweep with it is only a zigzag of lines. Sweep with Outline instead.
+    if (pen === 'plain') { document.querySelector('input[name=pen][value=outline]').checked = true; pen = 'outline'; last = null; showPen(); }
     var my = ++token, R = pen === 'outline' ? outlineReach() : pen === 'trace' ? traceReach() : 40 * U;
     var gap = Math.max(6 * U, R * (pen === 'plain' ? 1 : 1.3)), step = Math.max(2 * U, R * 0.3), pts = [], y, x, dir = 1, row = 0;
     for (y = gap / 2; y < H; y += gap, row++) {
