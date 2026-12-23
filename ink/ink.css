@@ -37,7 +37,7 @@
   :root:not([data-theme=dark]){
     color-scheme:light;
     --void:#CFCAC0; --deck:#F1EFE9; --steel:#E2DFD7; --strong:#141821; --bone:#141821; --ash:#3F4654;
-    --signal:#FFB800; --on-signal:#141821; --accent-text:#5E3C00;
+    --signal:#FFB800; --on-signal:#141821; --accent-text:#4A5160;
     --line:rgba(20,24,33,.22); --glow:rgba(20,24,33,.18); --dot:rgba(20,24,33,.08);
     --frame:#CFCAC0; --frame-edge:rgba(20,24,33,.3); --ink-word:#4A5160;
   }
@@ -49,7 +49,7 @@
 :root[data-theme=light]{
   color-scheme:light;
   --void:#CFCAC0; --deck:#F1EFE9; --steel:#E2DFD7; --strong:#141821; --bone:#141821; --ash:#3F4654;
-  --signal:#FFB800; --on-signal:#141821; --accent-text:#5E3C00;
+  --signal:#FFB800; --on-signal:#141821; --accent-text:#4A5160;
   --line:rgba(20,24,33,.22); --glow:rgba(20,24,33,.18); --dot:rgba(20,24,33,.08);
   --frame:#CFCAC0; --frame-edge:rgba(20,24,33,.3); --ink-word:#4A5160;
 }
