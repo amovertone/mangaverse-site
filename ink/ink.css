@@ -20,7 +20,7 @@
 
 :root{
   color-scheme:dark light;
-  --void:#0B0D12; --deck:#141821; --steel:#232A38; --bone:#ECE8DC; --ash:#B8BDC8;
+  --void:#0B0D12; --deck:#141821; --steel:#232A38; --strong:#FFFFFF; --bone:#ECE8DC; --ash:#B8BDC8;
   --signal:#FFB800; --on-signal:#0B0D12; --accent-text:#FFB800;
   --line:rgba(236,232,220,.18); --glow:rgba(255,184,0,.3); --dot:rgba(236,232,220,.07);
   --frame:#05060A; --frame-edge:#3A4152;
@@ -36,7 +36,7 @@
 @media (prefers-color-scheme:light){
   :root:not([data-theme=dark]){
     color-scheme:light;
-    --void:#CFCAC0; --deck:#F1EFE9; --steel:#E2DFD7; --bone:#141821; --ash:#3F4654;
+    --void:#CFCAC0; --deck:#F1EFE9; --steel:#E2DFD7; --strong:#141821; --bone:#141821; --ash:#3F4654;
     --signal:#FFB800; --on-signal:#141821; --accent-text:#5E3C00;
     --line:rgba(20,24,33,.22); --glow:rgba(20,24,33,.18); --dot:rgba(20,24,33,.08);
     --frame:#CFCAC0; --frame-edge:rgba(20,24,33,.3); --ink-word:#4A5160;
@@ -48,7 +48,7 @@
 :root[data-theme=dark]{color-scheme:dark}
 :root[data-theme=light]{
   color-scheme:light;
-  --void:#CFCAC0; --deck:#F1EFE9; --steel:#E2DFD7; --bone:#141821; --ash:#3F4654;
+  --void:#CFCAC0; --deck:#F1EFE9; --steel:#E2DFD7; --strong:#141821; --bone:#141821; --ash:#3F4654;
   --signal:#FFB800; --on-signal:#141821; --accent-text:#5E3C00;
   --line:rgba(20,24,33,.22); --glow:rgba(20,24,33,.18); --dot:rgba(20,24,33,.08);
   --frame:#CFCAC0; --frame-edge:rgba(20,24,33,.3); --ink-word:#4A5160;
@@ -226,7 +226,7 @@ main section{margin:0}
 .codes{list-style:none;padding:0;margin:var(--s3) 0 0;display:grid;gap:var(--s2)}
 .codes li{display:grid;grid-template-columns:minmax(10rem,max-content) 1fr;gap:var(--s3);align-items:center;background:var(--steel);border-left:3px solid var(--signal);padding:var(--s2) var(--s3)}
 .codes code{font:800 1.25rem/1.2 var(--font-label);letter-spacing:.12em;color:var(--accent-text)}
-.codes .ends{display:block;color:var(--ash);font-size:var(--t-sm)}
+.codes .ends{display:block;color:var(--strong);font-size:var(--t-sm)}
 @media (max-width:40rem){.codes li{grid-template-columns:1fr;gap:.15rem}}
 
 /* Support: the App Store Support URL lives here (#support) */
@@ -258,3 +258,17 @@ main section{margin:0}
   .tile,.band,.frame{border:1px solid CanvasText}
 }
 @media print{.rack{display:none}body{padding-bottom:0}}
+
+/* App Store description: opening lines shown, the rest behind one angled button */
+#description{padding:var(--s5) 0 0;scroll-margin-top:var(--s4)}
+.full summary{list-style:none;cursor:pointer;margin-top:var(--s2)}
+.full summary::-webkit-details-marker{display:none}
+.full .d-close,.full[open] .d-read{display:none}
+.full[open] .d-close{display:inline}
+.full .groups{columns:18rem;column-gap:var(--s5);margin:var(--s4) 0 var(--s3)}
+.full .groups>div{break-inside:avoid;margin-bottom:var(--s4)}
+.full .groups ul{margin:0}
+.full .groups li{margin:.25rem 0}
+/* Caret: points down when closed, up when open */
+.full summary::after{content:"";display:inline-block;vertical-align:middle;width:.5em;height:.5em;margin-left:.75em;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-.15em) rotate(45deg)}
+.full[open] summary::after{transform:translateY(.1em) rotate(-135deg)}
