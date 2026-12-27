@@ -272,3 +272,60 @@ main section{margin:0}
 /* Caret: points down when closed, up when open */
 .full summary::after{content:"";display:inline-block;vertical-align:middle;width:.5em;height:.5em;margin-left:.75em;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-.15em) rotate(45deg)}
 .full[open] summary::after{transform:translateY(.1em) rotate(-135deg)}
+
+/* Store cards slideshow under the hero. Native scroll does the swiping. */
+.cards{padding:var(--s3) 0 var(--s4);min-width:0}
+.cards-track{position:relative;display:flex;gap:.75rem;max-width:none;margin:0;padding:4px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.cards-track::-webkit-scrollbar{display:none}
+.cards-track::after{content:"";flex:0 0 calc(18% - .75rem)}
+.slide{flex:0 0 82%;scroll-snap-align:start}
+.slide img{width:100%;border-radius:10px;border:1px solid var(--frame-edge)}
+.cards-track{scroll-padding-inline:4px}
+@media (max-width:40rem){.slide{flex-basis:72%}.cards-track::after{flex-basis:calc(28% - .75rem)}}
+.cards-bar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;margin-top:var(--s3)}
+.cards-bar[hidden]{display:none}
+.cards-bar button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0;border:0;cursor:pointer;color:var(--bone);background:none}
+.cards-btn{background:var(--steel)!important;border-radius:6px}
+.cards-btn svg{width:22px;height:22px}
+.cards-dots{display:flex}
+.cards-dots button{min-width:28px!important}
+.cards-dots span{width:14px;height:8px;background:var(--line);transform:skewX(-14deg)}
+.cards-dots [aria-current] span{background:var(--signal);width:22px}
+.cards-play .i-play,.cards-play.is-off .i-pause{display:none}
+.cards-play.is-off .i-play{display:inline}
+
+/* Theme reveal: one screen, each quarter of its width is a theme. Without the script the 4 sit in a grid. */
+.looks{padding:var(--s4) 0;max-width:62.5rem;margin:0 auto;text-align:center;min-width:0}
+.looks p{margin-inline:auto}
+.looks-sub{margin-bottom:var(--s3)}
+.looks-shot{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.looks-shot figure{margin:0}
+.looks-shot img{width:100%;border-radius:10px}
+.looks-grip{display:none}
+.looks.is-on .looks-shot{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;border:6px solid var(--frame);outline:2px solid var(--frame-edge);border-radius:8px;cursor:ew-resize;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.looks.is-on figure{position:absolute;inset:0;visibility:hidden;overflow:hidden}
+.looks.is-on img{border-radius:0;pointer-events:none}
+.looks.is-on figure.under,.looks.is-on figure.over{visibility:visible}
+.looks.is-on figure.under{z-index:1}
+.looks.is-on figure.over{z-index:2}
+.looks figure.wipe-on{animation:looks-on .45s ease-out}
+.looks figure.wipe-back{animation:looks-back .45s ease-out}
+@keyframes looks-on{from{clip-path:polygon(0 0,0 0,-10% 100%,0 100%)}to{clip-path:polygon(0 0,110% 0,100% 100%,0 100%)}}
+@keyframes looks-back{from{clip-path:polygon(110% 0,100% 0,100% 100%,100% 100%)}to{clip-path:polygon(0 0,100% 0,100% 100%,-10% 100%)}}
+.looks-grip{position:absolute;z-index:3;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:var(--signal);color:var(--on-signal);border:3px solid var(--on-signal);box-shadow:0 0 0 2px #fff;font:700 1.4rem/42px var(--font-label);pointer-events:none}
+.looks-shot.is-hover .looks-grip{display:block}
+.looks-rail{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:var(--s3)}
+.looks-rail[hidden],.looks-names[hidden]{display:none}
+.looks-rail i{height:8px;background:var(--line);transform:skewX(-14deg)}
+.looks-rail i.is-at{background:var(--signal)}
+.looks-names{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;margin:var(--s3) 0}
+.looks-names button{min-height:44px;padding:.4rem 1.4rem;border:0;cursor:pointer;background:var(--steel);color:var(--bone);font:800 italic 1.2rem var(--font-display);text-transform:uppercase;transform:skewX(-10deg)}
+.looks-names button span{display:block;transform:skewX(10deg)}
+.looks-names button[aria-pressed=true]{background:var(--signal);color:var(--on-signal)}
+@media (max-width:40rem){
+  .looks.is-on .looks-shot{aspect-ratio:1}
+  /* Closer crop on a phone, so the pens can be seen. */
+  .looks.is-on img{position:absolute;width:200%;max-width:none;top:-50%;left:-18%}
+  .looks-names{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;padding:0 .4rem}
+  .looks-names button{padding:.4rem .5rem;font-size:1.1rem}
+}
