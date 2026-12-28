@@ -4,7 +4,7 @@
 body{padding-bottom:calc(4.5rem + env(safe-area-inset-bottom));overflow-x:hidden}
 main{max-width:64rem;margin:0 auto;padding:0 1.25rem}
 section[id],.chapter,div[id="layers"]{scroll-margin-top:5rem}
-.hero{background:none;padding-top:3rem}
+.hero{background:none;padding-top:3rem;overflow-x:clip}
 .hero>h1,.hero>.lead{text-align:center}
 .hero>.lead{margin-inline:auto;text-wrap:balance}
 .hero>.badge{display:block;width:max-content;margin-inline:auto}
