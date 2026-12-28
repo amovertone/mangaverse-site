@@ -140,18 +140,21 @@
     place();
     function show() { lift.value = 80; place(); }
     if (reduce.matches) return show();
-    new IntersectionObserver(function (es, io) {
-      if (!es[0].isIntersecting) return;
-      io.disconnect();
-      var t0 = performance.now(), touched = false;
-      lift.addEventListener('pointerdown', function () { touched = true; });
+    var touched = false, ready = true, run = 0;
+    lift.addEventListener('pointerdown', function () { touched = true; });
+    new IntersectionObserver(function (es) {
+      var e = es[es.length - 1];
+      if (!e.isIntersecting) { ready = true; run++; touched = false; lift.value = 0; place(); return; }
+      if (!ready || e.intersectionRatio < .6) return;
+      ready = false;
+      var t0 = performance.now(), mine = ++run;
       (function go(now) {
         var k = Math.max(0, Math.min(1, (now - t0 - 300) / 1100));
-        if (touched) return;
+        if (touched || mine !== run) return;
         lift.value = 80 * (1 - Math.pow(1 - k, 3)); place();
         if (k < 1) requestAnimationFrame(go);
       })(t0);
-    }, { threshold: .6 }).observe(stage);
+    }, { threshold: [0, .6] }).observe(stage);
   })();
 
   /* J. Headings */
@@ -170,7 +173,8 @@
       el(under, 'path', { d: taper(2, 14, 180, 4, 398, 9, 11) });
       h.appendChild(under);
     });
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }); }, { threshold: .9, rootMargin: '0px 0px -10% 0px' });
+    // plays every time a heading comes back, ready again once it has fully left
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.intersectionRatio >= .9) e.target.classList.add('on'); else if (!e.isIntersecting) e.target.classList.remove('on'); }); }, { threshold: [0, .9] });
     heads.forEach(function (h) { io.observe(h); });
   })();
 })();

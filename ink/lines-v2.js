@@ -10,6 +10,11 @@
   cv.setAttribute('aria-hidden', 'true');
   cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40';
   document.body.appendChild(cv);
+  // the horizontal lines live behind the page; the rings and the burst stay in front
+  var front = ctx, under = cv.cloneNode();
+  under.style.zIndex = -1;
+  document.body.appendChild(under);
+  var back = under.getContext('2d');
 
   var radial = 0, side = 0, burst = null, raf = 0, frame = 0, seed = 1, box = null, hold = 0;
   function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
@@ -50,25 +55,32 @@
     var k = Math.min(devicePixelRatio || 1, 2), w = Math.round(innerWidth * k), h = Math.round(innerHeight * k);
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
     ctx.setTransform(k, 0, 0, k, 0, 0);
+    if (under.width !== w || under.height !== h) { under.width = w; under.height = h; }
+    back.setTransform(k, 0, 0, k, 0, 0);
   }
   function tick(now) {
     // v1 keeps one drawing while it fades; v2 draws a fresh one every 5th frame, like a hand drawn cycle
     var redraw = frame++ % 5 === 0;
-    radial *= .88; if (now > hold) side *= .95;
+    if (now > hold) { radial *= .88; side *= .95; }
     var b = burst && now - burst.t < 900 ? (now - burst.t) / 900 : null;
     if (b === null) burst = null;
     if (redraw || !v2) seed = v2 ? 1 + (frame * 997) % 90000 : 1;
     var keep = seed;
     sizeUp(); ctx.clearRect(0, 0, innerWidth, innerHeight); ctx.fillStyle = ink();
     if (radial > .02) focus(innerWidth / 2, innerHeight / 2, .66, radial, 130);
-    if (side > .02) streaks(box ? box.getBoundingClientRect() : { left: 0, right: innerWidth, top: 0, bottom: innerHeight, width: innerWidth }, side);
+    back.clearRect(0, 0, innerWidth, innerHeight);
+    if (side > .02) {
+      ctx = back; ctx.fillStyle = ink();
+      streaks(box ? box.getBoundingClientRect() : { left: 0, right: innerWidth, top: 0, bottom: innerHeight, width: innerWidth }, Math.min(.8, side * 1.35) * (ink() === '#000' ? .24 : 1));
+      ctx = front;
+    }
     if (b !== null) {
       var r = burst.el.getBoundingClientRect(), ease = 1 - Math.pow(1 - Math.min(1, b * 2.2), 3);
       focus(r.left + r.width / 2, r.top + r.height / 2, .9 - .55 * ease, b < .55 ? .42 : .42 * (1 - b) / .45, 150);
     }
     seed = keep; ctx.globalAlpha = 1;
     if (radial > .02 || side > .02 || burst) raf = requestAnimationFrame(tick);
-    else { raf = 0; ctx.clearRect(0, 0, innerWidth, innerHeight); }
+    else { raf = 0; ctx.clearRect(0, 0, innerWidth, innerHeight); back.clearRect(0, 0, innerWidth, innerHeight); }
   }
   function go() { if (!raf) { frame = 0; raf = requestAnimationFrame(tick); } }
 
@@ -86,10 +98,13 @@
   // down the page: the approved speed lines
   var y = scrollY, t = 0;
   addEventListener('scroll', function () {
-    var now = performance.now(), v = Math.abs(scrollY - y) / Math.max(16, now - t); y = scrollY; t = now;
-    if (v < 1.5) return;
-    if (pick()) { radial = Math.max(radial, Math.min(.5, (v - 1.5) * .14)); side = 0; }
-    else { box = null; radial = 0; side = Math.max(side, Math.min(.6, .25 + (v - 1.5) * .12)); hold = now + 600; }
+    // every scroll counts. A pause is capped at 50 ms, so the first notch after resting is not read as standing still
+    var now = performance.now(), d = Math.abs(scrollY - y), v = d / Math.min(50, Math.max(16, now - t));
+    if (d < 2) return;
+    y = scrollY; t = now;
+    var strength = Math.min(.55, .22 + v * .1);
+    if (pick()) { radial = Math.max(radial, strength); side = 0; hold = now + 180; }
+    else { box = null; radial = 0; side = Math.max(side, Math.min(.6, strength + .08)); hold = now + 600; }
     go();
   }, { passive: true });
 
@@ -111,8 +126,12 @@
   // the end of the page: one burst closes in on the download button, and again when it is pressed
   var badges = document.querySelectorAll('.badge'), last = badges[badges.length - 1];
   function hit(el) { v2 = true; burst = { el: el, t: performance.now() }; go(); }
-  if (last) new IntersectionObserver(function (es, io) {
-    if (es[0].isIntersecting) { io.disconnect(); setTimeout(function () { hit(last); }, 250); }
-  }, { threshold: 1, rootMargin: '0px 0px -12% 0px' }).observe(last);
+  // plays on every arrival; it is ready again once the button has fully left the screen
+  var ready = true;
+  if (last) new IntersectionObserver(function (es) {
+    var e = es[es.length - 1];
+    if (ready && e.intersectionRatio >= .99) { ready = false; setTimeout(function () { hit(last); }, 250); }
+    else if (!e.isIntersecting) ready = true;
+  }, { threshold: [0, .99] }).observe(last);
   [].forEach.call(badges, function (b) { b.addEventListener('pointerdown', function () { hit(b); }); });
 })();
